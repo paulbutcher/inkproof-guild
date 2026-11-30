@@ -69,7 +69,7 @@ MIRROR_BRANCHES=main
 EOF
   {
     sed -e '/^HOST_UID=/d' -e '/^HOST_GID=/d' -e '/^FORGE_PORT=/d' -e '/^FORGE_WEB_URL=/d' -e '/^STATE_DIR=/d' \
-      -e 's/^HUMAN_EMAIL=.*/HUMAN_EMAIL=human@noreply.localhost/' deploy/settings.env.example
+      -e '/^MACOS_RUNNER=/d' -e 's/^HUMAN_EMAIL=.*/HUMAN_EMAIL=human@noreply.localhost/' deploy/settings.env.example
     echo "STATE_DIR=$state"
     echo "FORGE_PORT=3400"
     echo "FORGE_WEB_URL=http://localhost:3400"

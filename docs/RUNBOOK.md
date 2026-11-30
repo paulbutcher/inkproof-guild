@@ -44,6 +44,14 @@ The switch runs no `scripts/setup-repo.sh`. With no arguments it applies the con
 
 Production's repositories keep the reference's CI workflow until each takes the guild's, which keeps npm's cache between jobs: `scripts/setup-repo.sh <repository> 3` opens a pull request with it, for you to merge. Take it in one repository first, and in the rest once that one's CI passes.
 
+## The macOS runner
+
+- The `macos` CI job runs the browser tests again in Safari, WebKit and Chromium on the Mac's GPU, in a Tart VM made for each job. `MACOS_RUNNER=on` in `settings.env` turns it on; with it off, the job is skipped.
+- Once, in the production checkout: install Tart (`brew install openai/tools/tart`), then `scripts/up.sh` and `scripts/bootstrap.sh`, then `scripts/macos-runner.sh image` naming the Lean toolchains the repositories use. Rebuild the image when a guild release changes the runner, Node or Playwright, or for a new toolchain.
+- Keep `KIT_ENV=settings.env scripts/macos-runner.sh run` going in a terminal on the Mac: nothing in the kit starts it, and while it is stopped, `macos` jobs wait.
+- A repository takes the job with the guild's workflow, through `scripts/setup-repo.sh` as above.
+- Up to two VMs run beside the kit, from the Mac's resources; if the Mac runs short, lower `AGENT_*` or `CI_*`.
+
 ## The way back
 
 To go back to a backup the guild made, restore it with `scripts/restore.sh BACKUP` in the production checkout first; the reference can't read one. Then:

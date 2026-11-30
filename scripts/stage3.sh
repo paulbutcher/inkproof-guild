@@ -38,7 +38,7 @@ mkdir -p "$dir"
 # The template, with the dev container's user and ports clear of a forwarded 3000.
 {
   sed -e '/^HOST_UID=/d' -e '/^HOST_GID=/d' -e '/^FORGE_PORT=/d' -e '/^FORGE_WEB_URL=/d' \
-    -e 's/^HUMAN_EMAIL=.*/HUMAN_EMAIL=human@noreply.localhost/' deploy/settings.env.example
+    -e '/^MACOS_RUNNER=/d' -e 's/^HUMAN_EMAIL=.*/HUMAN_EMAIL=human@noreply.localhost/' deploy/settings.env.example
   echo "HUMAN_PASSWORD=$(openssl rand -hex 12)"
   echo "FORGE_PORT=3300"
   echo "FORGE_WEB_URL=http://localhost:3300"

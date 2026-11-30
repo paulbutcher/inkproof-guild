@@ -54,7 +54,7 @@ def project : Project where
           runBudget := 20
           maxRunsPerDay := 150
           maxCoordinatorRunsPerDay := 250 }
-      layers := { lasm := true }
+      layers := { lasm := true, macos := true }
       forge := .forgejo (some { owner := "paulbutcher", formerOwners := ["tentenths"] }) (imported := true)
       template :=
         { namespaceRoot := "Inkproof"

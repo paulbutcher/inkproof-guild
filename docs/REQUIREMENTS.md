@@ -27,7 +27,7 @@ This repository is Inkproof's instance of [lean-guild](https://github.com/paulbu
 ## Behaviour
 
 - Inkproof's kit behaves as the reference does, with the guild's listed changes: the web UI in place of the status, notification and control scripts; re-run limits and run budgets; the quiet-obligation fix; the ledger kept compatible.
-- Inkproof turns on the Lasm layer's macOS runner only when the human decides, after the guild provides it.
+- Inkproof runs the Lasm layer's macOS runner on the Mac; the dev container, which has no Mac, skips its job.
 - Bounds (runs per day, spend, run length, the re-run limit, the run budget) start at the reference's values, or, for new ones, at values chosen from the production ledger's history, which the human exports before stage 3. The inventory records which the guild compiles and which it reads from the environment.
 
 ## The switch
