@@ -47,7 +47,7 @@ Production's repositories keep the reference's CI workflow until each takes the 
 ## The macOS runner
 
 - The `macos` CI job runs the browser tests again in Safari, WebKit and Chromium on the Mac's GPU, in a Tart VM made for each job. `MACOS_RUNNER=on` in `settings.env` turns it on; with it off, the job is skipped.
-- Once, in the production checkout: install Tart (`brew install openai/tools/tart`), then `scripts/up.sh` and `scripts/bootstrap.sh`, then `scripts/macos-runner.sh image` naming the Lean toolchains the repositories use. Rebuild the image when a guild release changes the runner, Node or Playwright, or for a new toolchain.
+- Once, in the production checkout: install Tart (`brew install openai/tools/tart`), then `scripts/up.sh` and `scripts/bootstrap.sh`, then `scripts/macos-runner.sh image`. Rebuild the image when a guild release changes the runner, Node or Playwright. Jobs share Lean toolchains from `~/.guild-macos/toolchains` on the Mac, installing each on first use, so a Lean upgrade needs no new image.
 - Keep `KIT_ENV=settings.env scripts/macos-runner.sh run` going in a terminal on the Mac: nothing in the kit starts it, and while it is stopped, `macos` jobs wait.
 - A repository takes the job with the guild's workflow, through `scripts/setup-repo.sh` as above.
 - Up to two VMs run beside the kit, from the Mac's resources; if the Mac runs short, lower `AGENT_*` or `CI_*`.
