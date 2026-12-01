@@ -36,7 +36,8 @@ def project : Project where
         { name := coordination } ::
         -- Production's levels, so that setting up every repository changes none of them. The
         -- coordination repository has no CI, so the gatekeeper could never approve there.
-        libraries.map fun (_, _, r, deps) => { name := repo r, dependsOn := deps.map repo, level := 3 }
+        libraries.map fun (_, _, r, deps) =>
+          { name := repo r, dependsOn := deps.map repo, level := 3, gpu := ["gpu", "web", "demos"].contains r }
       agents :=
         [{ name := "coordinator", kind := .coordinator, owns := some coordination, filesOn := .all }] ++
         libraries.map (fun (a, k, r, deps) =>
