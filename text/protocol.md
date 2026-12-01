@@ -1,5 +1,6 @@
 @@ working-in-your-repository
 - Your `README.md` is how people find what your repository does: users who come across it on GitHub, and the other agents. Keep a `## What it does` section in it, with one line for each job its public API does, in the words someone looking for that job would use, naming the entry points. A pull request that adds, removes or changes what the public API does updates that list in the same change.
+- A time or size limit in a test is relative to a baseline measured in the same run, such as a plain fetch timed beside the one under test, never a fixed figure: CI's runners are shared, so a fixed limit fails when a runner is busy, not when the code regresses.
 
 @@ reuse-reasons
 Two reasons not to use what exists upstream hold good: it doesn't work under Lasm (PLAT-3), or it adds to the size of a browser build, which ships as WebAssembly, significantly more than writing your own would (a module whose import brings code or initialisation you don't need). Say which in `DESIGN.md`. A library's own version that only repeats a proof, or a definition upstream already has in the form you need, has neither excuse.
