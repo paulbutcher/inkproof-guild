@@ -10,7 +10,7 @@ package «inkproof-guild» where
   leanOptions := #[⟨`warningAsError, true⟩]
   testDriver := "tests"
 
-require guild from git "https://github.com/paulbutcher/lean-guild" @ "v0.19.2"
+require guild from git "https://github.com/paulbutcher/lean-guild" @ "v0.19.3"
 
 input_dir text where
   path := "text"
